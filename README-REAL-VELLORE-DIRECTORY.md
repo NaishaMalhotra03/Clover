@@ -1,0 +1,15 @@
+# Vellore directory: 29 real shop locations
+
+Open `/stores` or the real shops banner on the homepage. The curated list has distinct place IDs for 16 clothing, 9 footwear and 4 accessories locations (including distinct branches). Listings were researched using public business search on 2 Dec 2026. They are not approved Clover merchants. No inventory, stock or prices are inferred. No photo files or Google photo references are stored permanently. Storefront photos from the existing verified retailer upload system remain independent.
+
+Without credentials, all 29 editorial shop labels, category search and exact Place-ID Google Maps links work. Click the Google Maps link to see each shop's current photos and directions. Google may update or move listings; exact entrance accuracy is not field-tested.
+
+## In-app photos and current details
+An authorized project operator must enable Places API (New) in Google Cloud, configure billing/quota limits and create a server-side API key restricted to Places API (New). Copy `.env.example` values as needed into `.env.local` and set `GOOGLE_PLACES_API_KEY`. Restart the dev server. In `/stores`, select **Load actual shop photo & details**. Each click requests live Place Details and, if available, one listing photo. Google chooses the returned image; it may show the shop interior or merchandise, not necessarily the facade. Author/source attribution is rendered alongside photos. No stock photo substitutes are used. Missing/error photos fall back to a direct Google Maps link. No API key is sent to the browser. API responses and photo references are not persisted or cached by the app. The route allowlists the 29 place IDs and has a best-effort in-process limit, not a distributed production rate limiter. Set provider quotas, monitor spend, and add durable abuse protection before public launch. Review Google Maps platform terms (including restrictions on content storage and directory use) and Clover's legal notices before commercial deployment.
+
+Documentation: https://developers.google.com/maps/documentation/places/web-service/place-photos and https://developers.google.com/maps/documentation/places/web-service/policies .
+
+Research cross-check examples: https://stores.easybuyindia.com/easybuy-vellore-main-road-clothing-shop-gandhi-nagar-vellore-284080/Home ; https://basicslife.com/stores/vellore/katpadi/ ; https://stores.bata.com/bata-shoes-sandals-store-in-kosapet-vellore ; https://stores.bata.com/bata-shoes-sandals-store-in-nh-38-thottapalayam-vellore ; https://magicpin.in/Vellore/Srisai-Arcade/Fashion/Foot-Lounge-%28Nike-Asics-Adidas-Puma%29/store/18aa4a5 . Each directory card links to the actual listing by place ID.
+
+## Backend
+No new Supabase migration required. All seven existing migrations and previous PWA/callback features are retained. Directory listings are deliberately separate from retailer-controlled records. For product photos, item names, actual stock, checkout and holds, onboard the merchant and publish approved inventory using the existing workflow.
