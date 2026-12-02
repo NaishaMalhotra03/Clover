@@ -1,0 +1,4 @@
+import {NextResponse} from 'next/server';
+import {getSupabase} from '@/lib/supabase';
+export const dynamic='force-dynamic';
+export async function GET(){const db=getSupabase();if(!db)return NextResponse.json({cities:[{id:'demo-vellore',slug:'vellore',name:'Vellore',state:'Tamil Nadu',localities:['Katpadi','Gandhi Road','Officers Line','Sathuvachari','Bagayam'].map(name=>({name})),delivery_enabled:true,delivery_fee:50}],source:'demo'});const{data,error}=await db.from('platform_cities').select('delivery_enabled,delivery_fee,cities!inner(id,slug,name,state,localities(id,name))').eq('launch_status','live');if(error)return NextResponse.json({error:'City directory unavailable'},{status:503});return NextResponse.json({cities:(data||[]).map((r:any)=>({...r.cities,delivery_enabled:r.delivery_enabled,delivery_fee:r.delivery_fee})),source:'supabase'});}
